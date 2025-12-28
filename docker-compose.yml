@@ -1,0 +1,22 @@
+version: '3.8'
+
+services:
+  backend:
+    build: ./backend
+    ports:
+      - "3000:3000"
+    environment:
+      - PORT=3000
+      - LOG_LEVEL=info
+      # In production, use a real database URL
+      # DATABASE_URL="file:./dev.db" 
+    volumes:
+      - ./backend/src/prisma/dev.db:/app/src/prisma/dev.db
+  
+  frontend:
+    build: ./frontend
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+
