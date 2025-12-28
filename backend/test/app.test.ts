@@ -45,8 +45,14 @@ describe('Feature Flags API', () => {
   it('should list flags', async () => {
     const response = await supertest(app.server).get('/flags');
     expect(response.status).toBe(200);
-    expect(Array.isArray(response.body)).toBe(true);
-    expect(response.body.length).toBeGreaterThan(0);
+    expect(response.body).toHaveProperty('items');
+    expect(Array.isArray(response.body.items)).toBe(true);
+    expect(response.body.items.length).toBeGreaterThan(0);
+  });
+
+  it('should validate query params', async () => {
+    const response = await supertest(app.server).get('/flags?limit=invalid');
+    expect(response.status).toBe(400);
   });
 
   it('should update a flag', async () => {

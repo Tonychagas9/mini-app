@@ -90,5 +90,4 @@ eventBus.on('flag_deleted', (flag: FeatureFlag) => {
     payload: { id: flag.id, key: flag.key }
   };
   logger.info({ msg: 'Event published', event });
-  fs.appendFileSync(eventLogPath, JSON.stringify(event) + '\n');
 });

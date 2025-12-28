@@ -2,9 +2,9 @@
   "name": "feature-flags-backend",
   "version": "1.0.0",
   "description": "Feature Flags API",
-  "main": "dist/index.js",
+  "main": "dist/src/index.js",
   "scripts": {
-    "start": "node dist/index.js",
+    "start": "node dist/src/index.js",
     "dev": "ts-node src/index.ts",
     "build": "tsc",
     "test": "vitest",
