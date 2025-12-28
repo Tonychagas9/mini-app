@@ -16,6 +16,12 @@ const updateFlagSchema = z.object({
   rolloutPercentage: z.number().min(0).max(100).optional(),
 });
 
+const listFlagsSchema = z.object({
+  limit: z.string().transform((val) => parseInt(val, 10)).pipe(z.number().min(1).max(100)).optional(),
+  cursor: z.string().optional(),
+  search: z.string().optional(),
+});
+
 export async function flagRoutes(fastify: FastifyInstance) {
   // Create Flag
   fastify.post('/flags', async (request, reply) => {
@@ -37,11 +43,19 @@ export async function flagRoutes(fastify: FastifyInstance) {
 
   // List Flags
   fastify.get('/flags', async (request, reply) => {
-    const { limit, cursor, search } = request.query as { limit?: string; cursor?: string; search?: string };
-    const parsedLimit = limit ? parseInt(limit) : 10;
-    
-    const result = await flagService.getFlags(parsedLimit, cursor, search);
-    return reply.send(result);
+    try {
+      const { limit, cursor, search } = listFlagsSchema.parse(request.query);
+      const parsedLimit = limit || 10;
+      
+      const result = await flagService.getFlags(parsedLimit, cursor, search);
+      return reply.send(result);
+    } catch (error) {
+      if (error instanceof z.ZodError) {
+        return reply.code(400).send({ error: error.errors });
+      }
+      logger.error(error);
+      return reply.code(500).send({ error: 'Internal Server Error' });
+    }
   });
 
   // Get Flag Detail
