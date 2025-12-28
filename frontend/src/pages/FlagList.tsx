@@ -26,8 +26,13 @@ export const FlagList: React.FC<Props> = ({ onEdit, onCreate }) => {
   const deleteFlag = useDeleteFlag();
   const { showToast } = useToast();
 
+  React.useEffect(() => {
+    if (error) {
+      showToast('Failed to load flags', 'error');
+    }
+  }, [error, showToast]);
+
   if (isLoading) return <div>Loading...</div>;
-  if (error) return <div>Error loading flags</div>;
 
   // Flatten pages
   const allFlags = data?.pages.flatMap((page) => page.items) || [];
@@ -70,7 +75,7 @@ export const FlagList: React.FC<Props> = ({ onEdit, onCreate }) => {
       />
 
       <div style={{ display: 'grid', gap: '10px' }}>
-        {filteredFlags?.map((flag) => (
+        {allFlags.map((flag) => (
           <div key={flag.id} style={cardStyle}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
               <div>
