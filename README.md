@@ -81,3 +81,5 @@ The backend includes integration tests using Vitest and Supertest.
 cd backend
 npm test
 ```
+
+# mini-app
